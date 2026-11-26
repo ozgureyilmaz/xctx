@@ -1,0 +1,14 @@
+node_modules/
+dist/
+data/
+.local/
+.openai/
+.env
+.env.*
+!.env.example
+coverage/
+*.zip
+*.tar.gz
+*.pem
+*.log
+.DS_Store
