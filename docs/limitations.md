@@ -2,7 +2,7 @@
 
 ## Current scope
 
-- A post URL looks up a matching manual import. The author, text and metadata of a manual import are user-provided.
+- A post URL looks up a matching import. On a miss, public web search depends on the host and index coverage. New, private, deleted and unindexed posts can still require copied text or a screenshot.
 - Personal archives are snapshots. Search ranks text matches locally and supports recognized archive formats.
 - The manual provider can include supplied media descriptions and excerpts. For full media context, attach screenshots or videos directly to the assistant.
 - The hosted setup requires Sites and plugin access on the account. The portability and hosted test evidence are in the [test report](test-report.md).

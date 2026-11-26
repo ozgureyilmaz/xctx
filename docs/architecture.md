@@ -34,8 +34,12 @@ sequenceDiagram
         Server-->>Client: Post, source URL, provenance, warnings
         Client-->>User: Explain or draft
     else record missing
-        Server-->>Client: MANUAL_CONTENT_REQUIRED
-        Client-->>User: Ask for text or screenshot
+        Server-->>Client: MANUAL_CONTENT_REQUIRED and canonical URL
+        opt public URL and host search available
+            Client->>Web: Search by URL or post ID
+            Web-->>Client: Source for the same post, if available
+        end
+        Client-->>User: Cite matching text or ask for it
     end
 ```
 

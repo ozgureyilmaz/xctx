@@ -73,15 +73,25 @@ test('normalizes manual notes, quotes, replies and media without interpreting co
   assert.match(post.warnings[0], /unverified data/u);
 });
 
-test('checks manual storage by ID and reports explicit failures without a network fallback', async () => {
+test('checks manual storage by ID and suggests only the canonical URL for host search', async () => {
   const requested: string[] = [];
   const handlers = createToolHandlers({
     async getPost(id) { requested.push(id); return undefined; },
     async getStyle() { return undefined; },
     async getArchive() { return undefined; },
   }, 'stdio');
-  assert.match(JSON.stringify(await handlers.get_post({ url: 'https://not-x.example/user/status/123' })), /UNSUPPORTED_HOST/u);
-  assert.match(JSON.stringify(await handlers.get_post({ url: 'https://x.com/user/status/123' })), /MANUAL_CONTENT_REQUIRED/u);
+  const invalid = await handlers.get_post({ url: 'https://not-x.example/user/status/123' });
+  assert.equal(invalid.ok, false);
+  assert.equal(invalid.error.code, 'UNSUPPORTED_HOST');
+  assert.equal(invalid.error.nextAction, undefined);
+  const missing = await handlers.get_post({ url: 'https://mobile.twitter.com/User/status/123/photo/1?s=private#tracking' });
+  assert.equal(missing.ok, false);
+  assert.equal(missing.error.code, 'MANUAL_CONTENT_REQUIRED');
+  const hint = missing.error.nextAction;
+  assert.ok(hint);
+  assert.match(hint, /public.*web search.*https:\/\/x\.com\/user\/status\/123 /u);
+  assert.match(hint, /exact post.*partial.*screenshot/u);
+  assert.doesNotMatch(hint, /private|tracking|photo/u);
   assert.match(JSON.stringify(await handlers.get_my_style({})), /STYLE_NOT_CONFIGURED/u);
   assert.match(JSON.stringify(await handlers.search_my_posts({ query: 'agents', limit: 5 })), /ARCHIVE_NOT_IMPORTED/u);
   assert.deepEqual(requested, ['123']);

@@ -44,8 +44,8 @@ export function createPostResolver(repository: ContextRepository) {
     }
     throw new XctxError(
       'MANUAL_CONTENT_REQUIRED',
-      'No imported post matches this URL. Automatic X retrieval is disabled.',
-      'Provide the original text to import, or attach a screenshot to the conversation.',
+      'No imported post matches this URL.',
+      `If the post is public and your host has web search, search for ${address.canonicalUrl} using only that URL or post ID. Cite a source that links to this exact post and quotes its text, or the exact X post page itself. Label excerpts as partial. If the text cannot be sourced, ask for copied text or a screenshot.`,
     );
   };
 }

@@ -1,6 +1,6 @@
 {
   "name": "xctx-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "An open-source, zero-cost MCP server that brings X content and personal writing context into AI assistants.",
   "type": "module",

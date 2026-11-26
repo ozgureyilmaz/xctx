@@ -25,3 +25,9 @@ The plugin appeared in the owner's personal plugin inventory. **Try in chat** op
 ## External providers
 
 The manual provider is active. Automated X retrieval is disabled and no live X or oEmbed provider requests were made. [Provider policy](provider-policy.md)
+
+## Version 0.2.0
+
+`npm run lint`, `npm run typecheck`, `npm run build:sites`, `npm test` (18 passed), `npm run test:integration` (6 passed), and `npm run smoke` (2 passed) succeeded. The post diagnostic returned the existing `MANUAL_CONTENT_REQUIRED` code and included the canonical URL with tracking parameters removed.
+
+After a private Sites redeployment, a new ChatGPT conversation with `@xctx` received an unimported public X link. The host used Web Search after the import lookup missed, found the text under the exact post ID, and cited the matching secondary source. A follow-up using a synthetic unavailable URL failed to find a match and asked for copied text or a screenshot. This verifies the host's search fallback for those two cases. The MCP server still uses the local import provider.

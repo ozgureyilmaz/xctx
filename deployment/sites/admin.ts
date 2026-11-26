@@ -47,7 +47,7 @@ export const adminPage = String.raw`<!doctype html>
   <main>
     <section aria-labelledby="provider-heading">
       <h2 id="provider-heading">Provider status</h2>
-      <p class="muted">Only imported, user-provided posts are available. Automatic X retrieval is disabled.</p>
+      <p class="muted">This panel looks up your imports. In ChatGPT, @xctx can also check public web sources for an exact post.</p>
       <ul id="providers" class="status-list"><li>Loading provider status…</li></ul>
       <p id="storage-summary" class="muted"></p>
     </section>

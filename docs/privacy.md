@@ -17,6 +17,8 @@ The local server reads local records and returns only the requested context thro
 
 When the owner sends a tool result to ChatGPT, the result becomes part of that ChatGPT interaction. OpenAI Site hosting can also involve Site prompts, instructions, uploaded or referenced files, code, artifacts, URLs, access settings, storage, metadata, logs, and operational data as described in the [Sites data guidance](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites). Review account and workspace settings before sending personal context.
 
+On a public post lookup miss, the host may search for the canonical URL or post ID. xctx strips URL tracking parameters and directs the host to keep personal archive and style context out of the query. The host applies its own search and data settings. [ChatGPT web search](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt)
+
 The hosted adapter stores imported context in private Site storage under the authenticated user's Site-scoped identity. Keep the Site owner-only. The admin page includes a control to remove that user's imported Site data.
 
 ## Data minimization

@@ -16,7 +16,7 @@ An open-source, zero-cost MCP server that brings X content and personal writing 
 
 xctx makes content you provide from X available as structured, attributed context over MCP. It keeps your imported posts, archive, and writing preferences local by default. An AI client can retrieve that context and use it in the conversation.
 
-xctx handles retrieval and leaves writing and analysis to the MCP client. Only manually imported posts are available. X documents oEmbed for website embeds, so the automated provider stays disabled pending authorization for use as AI context. [Provider policy](docs/provider-policy.md)
+xctx looks up your imports first. For a public link outside your library, ChatGPT can use its own web search to find and cite the exact post. Coverage depends on what the search can surface. [ChatGPT integration](docs/chatgpt-integration.md)
 
 ## Architecture
 
@@ -44,10 +44,14 @@ sequenceDiagram
     MCP->>Data: Look up imported post
     Data-->>MCP: Content with provenance, or not found
     MCP-->>Chat: Structured result
-    Chat-->>You: Explanation or draft
+    opt No import and public URL
+        Chat->>Web: Search for the exact post
+        Web-->>Chat: Matching source, if available
+    end
+    Chat-->>You: Cited answer or request for the text
 ```
 
-The manual provider returns only content you imported. A URL on its own is not evidence of post text. If there is no matching record, xctx reports that the content must be supplied.
+Web results stay in the chat. If the host cannot source the exact post, paste the text or attach a screenshot.
 
 ## Requirements
 
@@ -110,9 +114,9 @@ The data directory defaults to `./data` and is ignored by Git. It contains manua
 
 All MCP tools are read-only. Imports are local owner operations, not MCP tools. There are no X account actions.
 
-## Intended ChatGPT use
+## ChatGPT use
 
-After the private ChatGPT integration is published and installed, intended prompts include:
+With the private ChatGPT plugin connected, try:
 
 ```text
 @xctx https://x.com/example/status/123 explain this in Turkish

@@ -5,8 +5,8 @@ ChatGPT Sites can host xctx's MCP tools and create a private plugin when the own
 ## Set up the private plugin
 
 1. Follow the [Sites deployment guide](../deployment/sites/README.md) to deploy the Worker to an owner-only Site.
-2. Open the published Site while signed in as owner. Confirm that the provider status shows manual retrieval and that the tool inventory contains the four read-only xctx tools.
-3. In ChatGPT, open **Plugins → Personal → Created by you**. Select **xctx** and complete **Install** or **Connect** if shown.
+2. In ChatGPT, open **Plugins → Personal → Created by you** and select **xctx**. Complete **Install** or **Connect** if shown.
+3. On the plugin card, use **Website** to open your private admin panel. It shows the provider status and tool inventory.
 4. In a new supported ChatGPT conversation, mention `@xctx` and ask for its current provider status. Confirm the answer uses `get_status`.
 5. Import a sample post through the private admin page and ask `@xctx` to explain it. Test a missing post and, if you set up writing context, style retrieval and archive search.
 
@@ -26,7 +26,7 @@ A personal Site's URL grants no plugin access on its own. Use the connection flo
 @xctx find my previous posts about agent harnesses
 ```
 
-Use the URL of a post you imported. For an unavailable post, provide its copied text or attach a screenshot to the conversation.
+Paste the X URL. ChatGPT checks your imports and can search the public web when there is no match. It cites a source for the same post ID and labels excerpts as partial. For an unsourced post, paste its text or attach a screenshot. On chats where search needs to be selected, enable **Web search** from the composer. [ChatGPT web search](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt)
 
 ## Local MCP
 
