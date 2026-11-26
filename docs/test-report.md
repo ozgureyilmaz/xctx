@@ -18,7 +18,9 @@ The automated suite uses synthetic context. A real MCP SDK client exercised stdi
 
 ## Hosted verification
 
-The owner-only ChatGPT Site was published with MCP enabled and the platform provisioned its plugin. Unauthenticated requests to the live admin API and MCP endpoint both returned HTTP 401. A signed-in browser loaded the admin page, read the provider status and MCP inventory, and saw the expected missing-post result from the URL tester. Hosted storage contains no personal archive or style profile. Tool calls from a separate ChatGPT conversation require account-level plugin installation or connection.
+The owner-only ChatGPT Site was published with MCP enabled and the platform provisioned its plugin. Unauthenticated requests to the live admin API and MCP endpoint both returned HTTP 401. A signed-in browser loaded the admin page, read the provider status and MCP inventory, and saw the expected missing-post result from the URL tester.
+
+The plugin appeared in the owner's personal plugin inventory. **Try in chat** opened a new ChatGPT conversation with `@xctx` selected. In that chat, `get_status` returned runtime `sites` with the `manual` provider active, and `get_post` returned `MANUAL_CONTENT_REQUIRED` for an unimported URL. Personal archive and style import were exercised on fixtures in the automated suite. Hosted personal context was empty at verification.
 
 ## External providers
 
